@@ -23,10 +23,10 @@
   "name": "shorthand",
   "license": "https://www.gnu.org/licenses/agpl-3.0.txt",
   "programmingLanguage": [
-    "Go >= 1.26.4"
+    "Go >= 1.27.3"
   ],
   "softwareRequirements": [
-    "Go >= 1.26.4",
+    "Go >= 1.27.3",
     "bash (runtime, for the :bash: operators)"
   ],
   "softwareSuggestions": [

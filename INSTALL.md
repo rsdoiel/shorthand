@@ -121,7 +121,7 @@ downloading the zip file.
 
 ## Compiling from source
 
-_shorthand_ needs Go 1.26.4 or later and has no other dependencies. To install the latest release into `$HOME/go/bin`
+_shorthand_ needs Go 1.27.3 or later and has no other dependencies. To install the latest release into `$HOME/go/bin`
 
 ```shell
     go install github.com/rsdoiel/shorthand/cmd/shorthand@latest
