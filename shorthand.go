@@ -561,7 +561,8 @@ func (vm *VirtualMachine) Run(in *bufio.Reader) int {
 			fmt.Fprint(vm.out(), vm.prompt)
 		}
 		src, rErr := in.ReadString('\n')
-		if rErr != nil {
+		// ReadString can return a final line together with io.EOF.
+		if src == "" || (rErr != nil && rErr != io.EOF) {
 			break
 		}
 		lineNo++
@@ -575,6 +576,9 @@ func (vm *VirtualMachine) Run(in *bufio.Reader) int {
 		}
 		if out != "" {
 			fmt.Fprint(vm.out(), out)
+		}
+		if rErr == io.EOF {
+			break // Do not print another prompt after the final line.
 		}
 	}
 	return lineNo

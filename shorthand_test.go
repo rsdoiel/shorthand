@@ -873,6 +873,34 @@ func TestRunWritesToTheMachinesWriters(t *testing.T) {
 	}
 }
 
+func TestRunFinalLineWithoutNewline(t *testing.T) {
+	vm := New()
+	var out strings.Builder
+	vm.Out = &out
+	// A definitions file and the text that follows it can both end without a newline.
+	if lines := vm.Run(bufio.NewReader(strings.NewReader(":set: @who Freda"))); lines != 1 {
+		t.Errorf("read %d definition lines, want 1", lines)
+	}
+	vm.SetPrompt("=> ")
+	if lines := vm.Run(bufio.NewReader(strings.NewReader("one\nHello @who"))); lines != 2 {
+		t.Errorf("read %d text lines, want 2", lines)
+	}
+	if want := "=> one\n=> Hello Freda"; out.String() != want {
+		t.Errorf("Out = %q, want %q", out.String(), want)
+	}
+}
+
+func TestRunReportsErrorOnFinalLineWithoutNewline(t *testing.T) {
+	vm := New()
+	var out, errOut strings.Builder
+	vm.Out, vm.Err = &out, &errOut
+	src := "one\n:import-text: @x " + t.TempDir() + "/missing.txt"
+	vm.Run(bufio.NewReader(strings.NewReader(src)))
+	if vm.ErrorCount() != 1 || !strings.Contains(errOut.String(), "ERROR (2)") {
+		t.Errorf("got %d errors and stderr %q, want an error on line 2", vm.ErrorCount(), errOut.String())
+	}
+}
+
 func TestRunPromptGoesToOut(t *testing.T) {
 	vm := New()
 	var out strings.Builder
